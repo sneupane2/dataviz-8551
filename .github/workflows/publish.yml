@@ -17,6 +17,8 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
 
     steps:
       - name: Check out repository
@@ -25,11 +27,14 @@ jobs:
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v6
 
+      - name: Prefer HTTPS remotes for GitHub packages
+        run: git config --global url."https://github.com/".insteadOf "git://github.com/"
+
       - name: Install Linux system dependencies
         run: |
           sudo apt-get update
           sudo apt-get install --yes --no-install-recommends \
-            build-essential gfortran gdal-bin ghostscript imagemagick \
+            build-essential cmake gfortran gdal-bin ghostscript imagemagick \
             libcurl4-openssl-dev libfontconfig1-dev libfreetype6-dev \
             libfribidi-dev libgdal-dev libgeos-dev libgit2-dev \
             libglpk-dev libharfbuzz-dev libicu-dev libjpeg-dev \
@@ -56,6 +61,8 @@ jobs:
 
       - name: Restore renv dependencies
         uses: r-lib/actions/setup-renv@v2
+        env:
+          GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Install supplemental build packages
         run: Rscript -e 'install.packages(c("chromote", "countrycode", "latex2exp", "pdftools"))'
