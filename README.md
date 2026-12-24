@@ -217,7 +217,7 @@ graph LR
   end
 ```
 
-## Fonts and colors
+## Fonts & colors
 
 The fonts used throughout the site are [Fira Sans Condensed](https://fonts.google.com/specimen/Fira+Sans+Condensed) and [Barlow](https://fonts.google.com/specimen/Barlow).
 
@@ -229,7 +229,7 @@ viridisLite::viridis(8, option = "plasma", begin = 0.1, end = 0.9)
 
 <img src="README_files/figure-commonmark/show-plasma-1.png" width="768" />
 
-## Attribution and licenses
+## Attribution & licenses
 
 This course site and its materials are adapted from [Andrew Heiss’s Data Visualization with R course](https://github.com/andrewheiss/datavizsp26.classes.andrewheiss.com).
 
