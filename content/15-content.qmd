@@ -20,7 +20,7 @@ slide_details <- tibble::tribble(
 
 ## Readings
 
-### Required readings
+### Required Readings
 
 Foundational principles:
 
