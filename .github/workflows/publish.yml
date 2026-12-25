@@ -1,4 +1,4 @@
-name: Publish course site
+name: publish course site
 
 on:
   push:
